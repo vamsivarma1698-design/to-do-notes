@@ -1,0 +1,13 @@
+<div class="notes-container">
+  <h2>Notes</h2>
+  <input type="text" [(ngModel)]="noteTitle" placeholder="Title">
+  <textarea [(ngModel)]="noteContent" placeholder="Content"></textarea>
+  <button (click)="addNote()">Add Note</button>
+
+  <div class="note" *ngFor="let note of notes">
+    <h3>{{note.title}}</h3>
+    <p>{{note.content}}</p>
+    <small>{{note.createdAt | date:'short'}}</small>
+    <button (click)="deleteNote(note.id)">Delete</button>
+  </div>
+</div>

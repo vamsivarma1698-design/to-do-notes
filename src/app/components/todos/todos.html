@@ -1,0 +1,19 @@
+<div class="todos-container">
+  <h2>To-Do Lists</h2>
+  <input type="text" [(ngModel)]="listTitle" placeholder="List Title">
+  <button (click)="addTodoList()">Add List</button>
+
+  <div class="todo-list" *ngFor="let list of todoLists">
+    <h3>{{list.title}}</h3>
+    <ul>
+         @for (task of list.tasks; track task) {
+      <li>
+        <input type="checkbox" [(ngModel)]="task.completed"> {{task.task}}
+      </li>
+    }
+    </ul>
+    <input type="text" [(ngModel)]="taskText" placeholder="New Task">
+    <button (click)="addTask(list.id)">Add Task</button>
+    <button (click)="deleteList(list.id)">Delete List</button>
+  </div>
+</div>
